@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+ * Same "Navy" roles as the Android app (ui/theme/Color.kt).
+ * Badge tones: primary = SCHEDULED (navy), success = CONFIRMED (green),
+ * warning = SOLD OUT (amber), danger = CANCELLED (red).
+ * Tailwind's default palette is switched off, so only these roles exist as colour classes.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-primary: light-dark(#1f3a68, #a9c1ec);
+  --color-on-primary: light-dark(#ffffff, #0e2140);
+  --color-primary-soft: light-dark(#e1e7f2, #26385c);
+  --color-on-primary-soft: light-dark(#14274a, #d8e2f6);
+
+  --color-success: light-dark(#2e7d32, #81c784);
+  --color-success-soft: light-dark(#e2f1e3, #1f4d23);
+  --color-on-success-soft: light-dark(#1b5e20, #c8e6c9);
+
+  --color-warning: light-dark(#b26a00, #f2b65c);
+  --color-warning-soft: light-dark(#fdf0dc, #553400);
+  --color-on-warning-soft: light-dark(#7a4800, #fdddb0);
+
+  --color-danger: light-dark(#c62828, #f28b82);
+  --color-danger-soft: light-dark(#fbe4e4, #6b1a1a);
+  --color-on-danger-soft: light-dark(#8e1c1c, #fbd7d4);
+
+  --color-page: light-dark(#f4f6fa, #12161d);
+  --color-card: light-dark(#ffffff, #1b2029);
+  --color-dialog: light-dark(#ffffff, #222833);
+  --color-ink: light-dark(#1c2230, #e6e8ec);
+  /* Slightly darker than Android's InkMuted in light mode, for readable small text on the grey page. */
+  --color-ink-muted: light-dark(#565d6b, #a3a9b4);
+  --color-line: light-dark(#8a8f98, #7c828d);
+  --color-line-soft: light-dark(#e1e5ec, #2c323c);
+  --color-scrim: rgb(10 15 25 / 0.5);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-padding-top: 5rem;
+  }
+
+  /* Forces one theme; without the attribute the browser setting decides. */
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
